@@ -20,4 +20,4 @@ This project demonstrates deploying a simple static HTML website on an AWS EC2 i
 
 ## 🌐 Live Demo
 
-http://http://3.27.43.184/
+http://3.27.43.184/
