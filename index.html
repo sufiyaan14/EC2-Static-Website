@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurora Store — Modern Static E‑Commerce</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Icons (Heroicons CDN for simple icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-SomeFakeHash" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta name="description" content="Modern, responsive static e-commerce template (HTML/CSS/JS) — no frameworks." />
+  <style>
+    /* ==========================================
+       CSS: Modern minimal store styles (responsive)
+       Single-file template — customize freely
+       ========================================== */
+    :root{
+      --bg: #ffffff;
+      --card: #fbfdff;
+      --muted: #6b7280;
+      --accent: #2563eb; /* blue accent */
+      --accent-2: #7c3aed; /* secondary */
+      --glass: rgba(255,255,255,0.6);
+      --radius: 12px;
+      --transition: 300ms cubic-bezier(.2,.9,.3,1);
+      color-scheme: light;
+    }
+    [data-theme="dark"]{
+      --bg: #0b1220;
+      --card: #071226;
+      --muted: #9aa4b2;
+      --accent: #60a5fa;
+      --accent-2: #9f7aea;
+      --glass: rgba(255,255,255,0.02);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Inter',system-ui,Arial; background:linear-gradient(180deg,var(--bg),var(--card)); color:var(--muted)}
+    a{color:inherit;text-decoration:none}
+
+    /* -------- container -------- */
+    .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+
+    /* -------- Navbar / Header -------- */
+    header{position:sticky;top:0;z-index:60;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));box-shadow:0 6px 18px rgba(12,20,30,0.06)}
+    [data-theme="dark"] header{background:linear-gradient(180deg, rgba(8,12,20,0.6), rgba(8,12,20,0.4))}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:0.8rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(37,99,235,0.15)}
+    .navlinks{display:flex;gap:1rem;align-items:center}
+    .navlinks a{padding:.45rem .6rem;border-radius:8px;color:var(--muted);font-weight:600}
+    .navlinks a:hover{background:var(--glass);color:var(--accent)}
+    .nav-actions{display:flex;gap:.6rem;align-items:center}
+    .icon-btn{background:transparent;border:0;padding:.45rem;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    .cart-badge{position:relative}
+    .cart-count{position:absolute;right:-6px;top:-6px;background:var(--accent);color:white;border-radius:999px;padding:2px 6px;font-size:12px}
+    .search{display:none}
+
+    /* -------- Hero -------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center;padding:3rem 0}
+    .hero-left{padding:1rem}
+    .eyebrow{font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+    h1{font-size:2.1rem;margin:.4rem 0 0.6rem;color:#0f172a}
+    p.lead{color:var(--muted);line-height:1.6}
+    .cta-row{display:flex;gap:1rem;margin-top:1.2rem}
+    .btn{background:var(--accent);color:white;padding:.7rem 1rem;border-radius:10px;border:0;cursor:pointer;font-weight:700;box-shadow:0 8px 24px rgba(37,99,235,0.12);transition:transform var(--transition)}
+    .btn.secondary{background:transparent;border:1px solid #e6eefb;color:var(--accent);box-shadow:none}
+    .btn:active{transform:translateY(1px)}
+
+    .hero-right{background:linear-gradient(180deg,rgba(37,99,235,0.06),transparent);border-radius:14px;padding:1rem;display:flex;align-items:center;justify-content:center}
+    .product-card{width:100%;max-width:380px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 22px 45px rgba(14,30,60,0.08);padding:1rem}
+    .product-card img{width:100%;display:block}
+
+    /* -------- Featured products -------- */
+    .section{padding:3rem 0}
+    .section h2{font-size:1.25rem;color:#0f172a;margin:0 0 1rem}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .card{background:var(--card);border-radius:12px;padding:1rem;box-shadow:0 8px 20px rgba(12,20,30,0.04);transition:transform var(--transition),box-shadow var(--transition);opacity:0;transform:translateY(12px)}
+    .card.show{opacity:1;transform:none}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(12,20,30,0.06)}
+    .card img{width:100%;border-radius:8px}
+    .product-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.7rem}
+    .price{font-weight:800;color:#0f172a}
+    .add{background:var(--accent);color:white;padding:.45rem .7rem;border-radius:8px;border:0;cursor:pointer}
+
+    /* -------- Categories -------- */
+    .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .cat{padding:2rem;border-radius:12px;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);cursor:pointer;transition:transform var(--transition),box-shadow var(--transition)}
+    .cat:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(10,14,30,0.05)}
+    .cat h3{margin:.5rem 0 0;font-size:1rem}
+
+    /* -------- Sale banner & countdown -------- */
+    .sale{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .countdown{display:flex;gap:1rem;font-weight:700}
+    .countdown span{background:rgba(255,255,255,0.12);padding:.6rem .8rem;border-radius:8px;min-width:60px;text-align:center}
+
+    /* -------- Testimonials -------- */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .test{padding:1rem;border-radius:12px;background:var(--card);box-shadow:0 10px 30px rgba(12,20,30,0.04)}
+    .test p{color:var(--muted)}
+
+    /* -------- Newsletter & Footer -------- */
+    .newsletter{display:flex;gap:1rem;align-items:center;padding:1.2rem;border-radius:12px;background:linear-gradient(180deg,#fff,rgba(255,255,255,0.98));box-shadow:0 12px 30px rgba(12,20,30,0.04)}
+    .newsletter input{flex:1;padding:.8rem;border-radius:10px;border:1px solid #e6eefb}
+
+    footer{padding:2rem 0;color:var(--muted)}
+    footer .foot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+
+    /* -------- Utilities -------- */
+    .center{display:flex;align-items:center}
+    .muted{color:var(--muted)}
+    .rounded{border-radius:10px}
+
+    /* -------- Small screens -------- */
+    @media (max-width: 980px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .cats{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:repeat(2,1fr)}
+      .hero{grid-template-columns:1fr;gap:1rem;padding:2rem 0}
+      .hero-right{order:-1}
+    }
+    @media (max-width:600px){
+      .navlinks{display:none}
+      .search{display:none}
+      .grid{grid-template-columns:repeat(1,1fr)}
+      .cats{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      header{padding:0 1rem}
+      .hero{padding:1.5rem 0}
+      h1{font-size:1.6rem}
+    }
+
+    /* Scroll to top button */
+    #topBtn{position:fixed;right:18px;bottom:18px;border-radius:999px;padding:.7rem;display:none;background:var(--accent);color:#fff;border:0;box-shadow:0 10px 30px rgba(37,99,235,0.12);z-index:90}
+
+    /* simple fade-in for sections */
+    .reveal{opacity:0;transform:translateY(18px);transition:all 600ms ease-out}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* small helpers */
+    .flex{display:flex}
+    .gap-1{gap:1rem}
+
+  </style>
+</head>
+<body>
+  <!-- Root wrapper to toggle dark theme easily -->
+  <div id="app" data-theme="light">
+
+    <!-- ========== Header / Navbar ========== -->
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo">A</div>
+          <div>
+            <div style="font-weight:800;color:#0f172a">Aurora Store</div>
+            <div style="font-size:.75rem;color:var(--muted)">Everyday essentials</div>
+          </div>
+        </div>
+
+        <nav class="navlinks">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#categories">Categories</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+          <button class="icon-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <div class="cart-badge">
+            <button class="icon-btn" aria-label="Cart" id="cartBtn"><i class="fa-solid fa-cart-shopping"></i></button>
+            <div class="cart-count" id="cartCount" style="display:none">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <main class="container">
+      <section id="home" class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">New Arrival</div>
+          <h1>Meet Aurora X — Minimalist Everyday Carry</h1>
+          <p class="lead">Sleek design, durable materials, and performance that keeps up with your day. Shop limited-time launch offers — curated for modern living.</p>
+          <div class="cta-row">
+            <button class="btn" id="shopNow">Shop Now</button>
+            <button class="btn secondary" id="viewCollection">Explore Collection</button>
+          </div>
+          <div style="margin-top:1.2rem;color:var(--muted)">Free shipping over <strong>$50</strong> • 30-day returns • Secure payments</div>
+        </div>
+
+        <div class="hero-right">
+          <div class="product-card">
+            <img src="https://via.placeholder.com/520x380.png?text=Aurora+X+Bag" alt="Aurora X"/>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem">
+              <div>
+                <div style="font-weight:700;color:#0f172a">Aurora X — Sling Bag</div>
+                <div style="font-size:.9rem;color:var(--muted)">$79.00</div>
+              </div>
+              <button class="add" data-name="Aurora X — Sling Bag" data-price="79">Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Featured Products ========== -->
+      <section id="shop" class="section reveal">
+        <h2>Featured Products</h2>
+        <div class="grid" id="productsGrid">
+          <!-- Product cards are generated by JS. Each card includes image, title, price, add-to-cart -->
+        </div>
+      </section>
+
+      <!-- ========== Categories ========== -->
+      <section id="categories" class="section reveal">
+        <h2>Shop by Category</h2>
+        <div class="cats">
+          <div class="cat"><i class="fa-solid fa-shirt fa-2x"></i><h3>Men</h3></div>
+          <div class="cat"><i class="fa-solid fa-female fa-2x"></i><h3>Women</h3></div>
+          <div class="cat"><i class="fa-solid fa-headphones fa-2x"></i><h3>Electronics</h3></div>
+          <div class="cat"><i class="fa-solid fa-swatchbook fa-2x"></i><h3>Accessories</h3></div>
+        </div>
+      </section>
+
+      <!-- ========== Sale Banner with Countdown ========= -->
+      <section class="section reveal">
+        <div class="sale container center" style="padding:1rem">
+          <div>
+            <div style="font-weight:800;font-size:1.1rem">Holiday Flash Sale — Up to 50% Off</div>
+            <div style="opacity:.95">Limited time deals across selected categories. Hurry up!</div>
+          </div>
+          <div class="countdown" id="countdown">
+            <span><small style="display:block;font-size:.7rem;opacity:.9">Days</small><div id="cd-days">00</div></span>
+            <span><small style="display:block;font-size:.7rem;opacity:.9">Hours</small><div id="cd-hours">00</div></span>
+            <span><small style="display:block;font-size:.7rem;opacity:.9">Mins</small><div id="cd-mins">00</div></span>
+            <span><small style="display:block;font-size:.7rem;opacity:.9">Secs</small><div id="cd-secs">00</div></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Testimonials ========= -->
+      <section class="section reveal">
+        <h2>What customers say</h2>
+        <div class="testimonials" id="testimonials">
+          <!-- Testimonials injected by JS -->
+        </div>
+      </section>
+
+      <!-- ========== Newsletter ========== -->
+      <section class="section reveal">
+        <div class="newsletter">
+          <div style="flex:1">
+            <h3 style="margin:0">Join our newsletter</h3>
+            <div style="color:var(--muted);font-size:.95rem">Get 10% off your first order and updates on new arrivals.</div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:center;width:520px;max-width:100%">
+            <input id="emailInput" placeholder="Your email address" type="email" aria-label="email" />
+            <button class="btn" id="subscribeBtn">Subscribe</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== Footer ========== -->
+    <footer>
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+          <div style="min-width:200px">
+            <div style="font-weight:800;color:#0f172a">Aurora Store</div>
+            <div class="muted">Modern essentials designed for everyday life.</div>
+          </div>
+          <div class="foot-grid" style="flex:1;min-width:240px">
+            <div>
+              <div style="font-weight:700">Quick Links</div>
+              <div style="margin-top:.6rem">
+                <div><a href="#shop">Shop</a></div>
+                <div><a href="#categories">Categories</a></div>
+                <div><a href="#about">About</a></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-weight:700">Support</div>
+              <div style="margin-top:.6rem">
+                <div>Help Center</div>
+                <div>Shipping</div>
+                <div>Returns</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-weight:700">Follow us</div>
+              <div style="display:flex;gap:0.6rem;margin-top:.6rem">
+                <a href="#" aria-label="facebook"><i class="fa-brands fa-facebook fa-lg"></i></a>
+                <a href="#" aria-label="twitter"><i class="fa-brands fa-twitter fa-lg"></i></a>
+                <a href="#" aria-label="instagram"><i class="fa-brands fa-instagram fa-lg"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.2rem;border-top:1px solid rgba(0,0,0,0.04);padding-top:1rem;opacity:.9">
+          © <span id="year"></span> Aurora Store • Built with ❤️ for learning.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button id="topBtn" title="Back to top">▲</button>
+  </div>
+
+  <!-- ========== JavaScript ========= -->
+  <script>
+    /* -----------------------
+       JS: Interactivity & UI
+       - Product generation
+       - Add to cart (frontend only)
+       - Countdown timer
+       - Testimonials carousel
+       - Reveal on scroll (fade-in)
+       - Theme toggle, sticky, scroll-top
+       ------------------------*/
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      // Populate year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Sample product data
+      const products = [
+        {id:1,name:'Aurora X — Sling Bag',price:79,img:'https://via.placeholder.com/400x320?text=Aurora+X'},
+        {id:2,name:'Aurora Watch',price:149,img:'https://via.placeholder.com/400x320?text=Aurora+Watch'},
+        {id:3,name:'Minimal Sneakers',price:99,img:'https://via.placeholder.com/400x320?text=Sneakers'},
+        {id:4,name:'Noise Headphones',price:129,img:'https://via.placeholder.com/400x320?text=Headphones'},
+        {id:5,name:'Travel Mug',price:19,img:'https://via.placeholder.com/400x320?text=Travel+Mug'},
+        {id:6,name:'Essential Tee',price:29,img:'https://via.placeholder.com/400x320?text=Essential+Tee'},
+        {id:7,name:'Leather Wallet',price:39,img:'https://via.placeholder.com/400x320?text=Wallet'},
+        {id:8,name:'Portable Charger',price:49,img:'https://via.placeholder.com/400x320?text=Charger'},
+      ];
+
+      const grid = document.getElementById('productsGrid');
+      products.forEach((p,idx)=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" />
+          <div style="margin-top:.6rem;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700;color:#0f172a">${p.name}</div>
+              <div style="font-size:.85rem;color:var(--muted)">In stock</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$${p.price.toFixed(2)}</div>
+              <button class="add" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">Add</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+        // reveal animation staggered
+        setTimeout(()=>card.classList.add('show'), 150*idx);
+      });
+
+      // Simple cart (frontend only)
+      const cart = {items:[],count:0};
+      const cartCountEl = document.getElementById('cartCount');
+      function updateCartCount(){
+        if(cart.count>0){cartCountEl.style.display='block';cartCountEl.textContent = cart.count}
+        else cartCountEl.style.display='none';
+      }
+      updateCartCount();
+
+      // Add-to-cart handlers
+      document.body.addEventListener('click',e=>{
+        if(e.target.matches('.add')){
+          const id = e.target.dataset.id || ('p-'+e.target.dataset.name);
+          const name = e.target.dataset.name;
+          const price = parseFloat(e.target.dataset.price)||0;
+          cart.items.push({id,name,price});
+          cart.count = cart.items.length;
+          updateCartCount();
+          // tiny feedback
+          e.target.textContent = 'Added';
+          setTimeout(()=>e.target.textContent='Add',900);
+        }
+      });
+
+      // Shop Now scroll
+      document.getElementById('shopNow').addEventListener('click',()=>{document.querySelector('#shop').scrollIntoView({behavior:'smooth'});});
+      document.getElementById('viewCollection').addEventListener('click',()=>{document.querySelector('#categories').scrollIntoView({behavior:'smooth'});});
+
+      // Testimonials data & carousel
+      const testimonials = [
+        {name:'Aisha K.',text:'Love the quality — fast shipping and excellent packaging.'},
+        {name:'Omar R.',text:'The bag is sleek and surprisingly roomy. Highly recommend.'},
+        {name:'Zainab M.',text:'Customer service helped me with sizing — very responsive.'},
+      ];
+      const twrap = document.getElementById('testimonials');
+      testimonials.forEach((t,i)=>{
+        const el = document.createElement('div'); el.className='test';
+        el.innerHTML = `<p>"${t.text}"</p><div style="margin-top:.8rem;font-weight:700">${t.name}</div>`;
+        twrap.appendChild(el);
+      });
+      // simple auto-rotate for testimonials (carousel-like by moving first to end)
+      setInterval(()=>{
+        const first = twrap.firstElementChild;
+        if(first){twrap.appendChild(first.cloneNode(true));first.remove();}
+      },4000);
+
+      // Countdown timer (set to 7 days from now)
+      const end = new Date(); end.setDate(end.getDate()+7);
+      function updateTimer(){
+        const now = new Date(); const diff = Math.max(0,end-now);
+        const days = Math.floor(diff/86400000);
+        const hours = Math.floor((diff%86400000)/3600000);
+        const mins = Math.floor((diff%3600000)/60000);
+        const secs = Math.floor((diff%60000)/1000);
+        document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+      }
+      updateTimer(); setInterval(updateTimer,1000);
+
+      // Reveal on scroll
+      const reveals = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      },{threshold:0.12});
+      reveals.forEach(r=>obs.observe(r));
+
+      // theme toggle
+      const app = document.getElementById('app');
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click',()=>{
+        const cur = app.getAttribute('data-theme');
+        const next = cur==='light'?'dark':'light';
+        app.setAttribute('data-theme',next);
+        // swap icon
+        themeToggle.innerHTML = next==='dark'?"<i class='fa-solid fa-sun'></i>":"<i class='fa-solid fa-moon'></i>";
+      });
+
+      // Scroll-to-top button
+      const topBtn = document.getElementById('topBtn');
+      window.addEventListener('scroll',()=>{
+        if(window.scrollY>400) topBtn.style.display='block'; else topBtn.style.display='none';
+      });
+      topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+      // Subscribe mock
+      document.getElementById('subscribeBtn').addEventListener('click',()=>{
+        const email = document.getElementById('emailInput').value.trim();
+        if(!email || !email.includes('@')){ alert('Please enter a valid email.'); return; }
+        alert('Thanks! You are subscribed.'); document.getElementById('emailInput').value='';
+      });
+
+      // Smooth anchor links (header nav)
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click',e=>{ e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth'}); });
+      });
+
+    });
+  </script>
+</body>
+</html>
